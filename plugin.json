@@ -1,0 +1,15 @@
+{
+  "name": "kova",
+  "description": "Evidence-first coding agent with token-efficient verification, skill-aware delegation, and multi-model adversarial review. Built for backend and full-stack projects.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kousik",
+    "url": "https://github.com/element824"
+  },
+  "homepage": "https://github.com/element824/kova",
+  "repository": "https://github.com/element824/kova",
+  "license": "MIT",
+  "keywords": ["verification", "code-review", "adversarial", "evidence", "token-efficient", "full-stack"],
+  "agents": "agents/",
+  "mcpServers": ".mcp.json"
+}
