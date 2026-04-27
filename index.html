@@ -4,248 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kova — Evidence-First Coding Agent for GitHub Copilot CLI</title>
-    <meta name="description" content="Kova is a chat mode for GitHub Copilot CLI that verifies code before presenting it. Token-efficient verification, skill-aware delegation, and multi-model adversarial review.">
+    <meta name="description" content="Kova is an evidence-first coding agent for GitHub Copilot CLI. It verifies every change with a SQL ledger, multi-model adversarial review, and explicit assumption tracking.">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-container">
-            <a href="#" class="logo">Kova<span class="logo-dot">.</span></a>
-            <nav class="main-nav">
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#install" class="nav-cta">Install</a>
-            </nav>
-        </div>
-    </header>
+    <main>
+        <header>
+            <h1>Kova</h1>
+            <p class="lede">An evidence-first coding agent for GitHub Copilot CLI.</p>
+        </header>
 
-    <main class="container">
-
-        <!-- ── Hero ──────────────────────────────────── -->
-        <section class="hero">
-            <p class="hero-kicker">A chat mode for GitHub Copilot CLI</p>
-            <h1>A new element born<br>from <span class="gradient-text">verification.</span></h1>
-            <p class="hero-sub">
-                Kova proves every change before you see it — builds, tests, lints, 
-                then has other AI models try to break it. Token-efficient, skill-aware, 
-                and built for backend &amp; full-stack work.
+        <section>
+            <h2>Overview</h2>
+            <p>
+                Kova is a custom agent for the GitHub Copilot CLI. It is designed for backend
+                and full-stack engineering work where <em>verification</em> matters more than
+                speed of output. Every change Kova proposes is recorded in a SQL ledger,
+                checked against a baseline, reviewed by multiple AI models, and presented as
+                a structured evidence bundle.
             </p>
-            <div class="install-block">
-                <div class="terminal-box" onclick="copyInstall(this)" title="Click to copy">
-                    <span class="prompt">$</span>
-                    <code>copilot plugin install element824/kova</code>
-                    <button class="copy-btn" aria-label="Copy to clipboard">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                        </svg>
-                    </button>
-                </div>
-                <p class="context-note">Includes the <a href="https://github.com/upstash/context7">Context7</a> MCP server for up-to-date library docs.</p>
-            </div>
+            <p>
+                The agent's loop is influenced by the failure modes Andrej Karpathy
+                documented for 2026-era coding agents
+                (<a href="https://x.com/karpathy/status/2015883857489522876">tweet, Jan 26 2026</a>):
+                wrong assumptions, no clarification, sycophancy, overcomplicated abstractions,
+                orphaned dead code, and side-effect edits to unrelated files. Kova encodes
+                each of these as an enforced gate, not advisory prose.
+            </p>
         </section>
 
-        <!-- ── The Problem ───────────────────────────── -->
-        <section class="section">
-            <h2 class="editorial-heading">AI agents say "Done!" without proof. Kova says "Here's the evidence."</h2>
-            <div class="editorial-body">
-                <p>They claim the build passes without running it. They hallucinate test results. They burn through tokens narrating instead of working. And they never use the tools you've already installed.</p>
-                <p>Kova fixes all of that — with structured verification, smart token budgets, and skill-aware delegation.</p>
-            </div>
+        <section>
+            <h2>Installation</h2>
+            <pre><code>copilot plugin install element824/kova</code></pre>
+            <p>
+                Then run <code>copilot</code> and select the Kova agent. The plugin includes
+                a Context7 MCP server entry for live library documentation lookups.
+            </p>
         </section>
 
-        <!-- ── What Kova Does ────────────────────────── -->
-        <section class="section" id="features">
-            <span class="section-label">What Kova Does</span>
-
-            <div class="feature-list">
-                <div class="feature-row">
-                    <h3 class="feature-name">Adversarial Review</h3>
-                    <p class="feature-desc">Every change gets reviewed by up to 3 different AI models — GPT, Gemini, Claude — each trying to find bugs, security holes, and logic errors. They disagree with each other. That's the point.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">SQL Verification Ledger</h3>
-                    <p class="feature-desc">Every build, test, and lint result is <code>INSERT</code>ed into a SQLite table. The evidence bundle at the end is a <code>SELECT</code>, not prose. If the INSERT didn't happen, the verification didn't happen.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Token-Efficient</h3>
-                    <p class="feature-desc">Context budget management, output compression, and tiered model selection. Cheap models for rote tasks, expensive ones only for adversarial review. Your token bill stays sane.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Skill-Aware Delegation</h3>
-                    <p class="feature-desc">Kova inventories your installed MCP servers and skills at session start. Frontend work goes to frontend skills. DB work goes to DB tools. It uses what you have instead of doing everything itself.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Backend &amp; Full-Stack Checks</h3>
-                    <p class="feature-desc">API contract validation, migration safety checks, dependency audits, and environment-aware verification. If Docker is available, tests run in containers.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Secrets Scanning</h3>
-                    <p class="feature-desc">Every diff is scanned for API keys, tokens, and credentials before committing. Kova blocks the commit and asks you to use env vars instead. No secrets in your repo.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Blast Radius Estimation</h3>
-                    <p class="feature-desc">Before implementing, Kova counts every file that imports or depends on what you're changing. More than 20 dependents? Auto-escalates to a Large task with full review.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Execution Profiles</h3>
-                    <p class="feature-desc">Choose <code>fast</code> (skip reviews, aggressive compression), <code>standard</code> (balanced), or <code>thorough</code> (extra reviewers, extra rounds). Switch mid-session anytime.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Checkpoint &amp; Resume</h3>
-                    <p class="feature-desc">Session interrupted? Kova picks up where it left off. Every completed step is checkpointed in the SQL ledger so nothing is lost or repeated.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Pushback</h3>
-                    <p class="feature-desc">Kova is a senior engineer, not an order taker. Bad idea? Tech debt? Dangerous edge case? It tells you before writing a single line. You can override it. But you'll know.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Baseline Snapshots</h3>
-                    <p class="feature-desc">Before touching anything, Kova records your project's state — build, diagnostics, tests. After changes, it compares. Regressions are caught before you see the code.</p>
-                </div>
-                <div class="feature-row">
-                    <h3 class="feature-name">Git Autopilot</h3>
-                    <p class="feature-desc">Checks your git state, stashes uncommitted work, creates a branch off <code>main</code>, and after verification passes, commits with a clear message and a one-line rollback command.</p>
-                </div>
-            </div>
+        <section>
+            <h2>What Kova does</h2>
+            <ul>
+                <li><strong>SQL verification ledger.</strong> Every build, test, lint, and review result is INSERTed into a SQLite ledger. The final report is a SELECT, not a paragraph.</li>
+                <li><strong>Baseline and after.</strong> Project state is captured before any change and compared after, so regressions are detected before code is shown.</li>
+                <li><strong>Adversarial review.</strong> Up to three different AI models (GPT, Gemini, Claude) review the staged diff and look for bugs, security issues, and logic errors.</li>
+                <li><strong>Assumption Register (K1).</strong> Non-trivial assumptions are logged and verified before implementation begins. High-risk assumptions block the loop until confirmed.</li>
+                <li><strong>Confusion surfacing (K2).</strong> When intent confidence is low, the agent surfaces the ambiguity rather than silently picking an interpretation.</li>
+                <li><strong>Tradeoff disclosure (K3).</strong> Decisions with multiple viable approaches are logged with options and the chosen rationale.</li>
+                <li><strong>Anti-sycophancy (K4).</strong> The agent is required to push back when a request is wrong, risky, or already solved.</li>
+                <li><strong>Inline plan mode (K5).</strong> Even small tasks get a one-to-three-bullet plan before code changes.</li>
+                <li><strong>Naive-first (K6).</strong> The simple correct version is implemented first; speculative abstractions are forbidden without a measured trigger.</li>
+                <li><strong>Scope discipline (K7).</strong> Every changed hunk must map to a stated todo, assumption, or criterion. Orphan edits are reverted automatically.</li>
+                <li><strong>Dead code sweep (K8).</strong> Orphaned symbols, files, and tests are removed or explicitly justified.</li>
+                <li><strong>Success-criteria-first (K9).</strong> For verifiable behavior, failing tests are written before implementation and must pass before the bundle.</li>
+                <li><strong>Reviewability budget (K10).</strong> Every bundle includes diff stats and a three-line per-file summary so a human reviewer can decide quickly.</li>
+                <li><strong>Anti-slop (K11).</strong> Every "done" claim references a ledger row id; no marketing prose, no celebration without evidence.</li>
+                <li><strong>Declarative-goal mode (K12).</strong> The user can supply only success criteria and constraints; Kova generates the plan, tests, and loops until criteria are met or the iteration budget is exhausted.</li>
+            </ul>
         </section>
 
-        <!-- ── Evidence Bundle ────────────────────────── -->
-        <section class="section" id="how-it-works">
-            <span class="section-label">What You Actually See</span>
-            <h2 class="editorial-heading" style="margin-bottom: 0.5rem;">The Evidence Bundle.</h2>
-            <p class="editorial-intro">Every task ends with this — a structured report generated from SQL, not written by the model. Baseline vs. after. Command outputs. Exit codes. Safety checks. Reviewer verdicts. Confidence level. Rollback command.</p>
-
-            <div class="evidence-demo">
-                <div class="evidence-header-row">
-                    <span class="evidence-title">🔬 Kova Evidence Bundle</span>
-                    <span class="evidence-meta">task: <code>fix-auth-redirect</code> · size: M · risk: 🟡 · profile: standard</span>
-                </div>
-                <table class="evidence-table">
-                    <thead>
-                        <tr><th>Phase</th><th>Check</th><th>Result</th><th>Detail</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>baseline</td><td>build</td><td class="pass">✓</td><td class="cmd">npm run build</td></tr>
-                        <tr><td>baseline</td><td>tests</td><td class="pass">✓</td><td class="cmd">247 passed</td></tr>
-                        <tr><td>after</td><td>build</td><td class="pass">✓</td><td class="cmd">npm run build</td></tr>
-                        <tr><td>after</td><td>tests</td><td class="pass">✓</td><td class="cmd">249 passed (+2 new)</td></tr>
-                        <tr><td>after</td><td>diagnostics</td><td class="pass">✓</td><td class="cmd">0 errors, 0 warnings</td></tr>
-                        <tr><td>after</td><td>api-contract</td><td class="pass">✓</td><td class="cmd">openapi.yaml valid</td></tr>
-                        <tr><td>safety</td><td>secrets-scan</td><td class="pass">✓</td><td class="cmd">No secrets detected</td></tr>
-                        <tr><td>safety</td><td>license-check</td><td class="pass">✓</td><td class="cmd">All MIT compatible</td></tr>
-                        <tr><td>review</td><td>gpt-5.3-codex</td><td class="pass">✓</td><td class="cmd">No issues</td></tr>
-                    </tbody>
-                </table>
-                <div class="evidence-footer">
-                    <span>Regressions: <strong>None</strong></span>
-                    <span>Blast radius: <strong>6 files</strong></span>
-                    <span>Confidence: <strong>High</strong></span>
-                    <span>Rollback: <code>git revert HEAD</code></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── The Loop ──────────────────────────────── -->
-        <section class="section">
-            <span class="section-label">Under The Hood</span>
-            <h2 class="editorial-heading">Every task runs through the same loop.</h2>
-
-            <ol class="loop-list">
-                <li>
-                    <strong>Boost &amp; Recall</strong>
-                    <span>Rewrites your prompt into a spec. Checks session history for past work on these files, including what broke.</span>
-                </li>
-                <li>
-                    <strong>Survey &amp; Pushback</strong>
-                    <span>Searches for existing patterns. Estimates blast radius. Tells you if the approach is wrong before writing code.</span>
-                </li>
-                <li>
-                    <strong>Baseline</strong>
-                    <span>Snapshots build, tests, diagnostics into the SQL ledger. This is the "before" photo.</span>
-                </li>
-                <li>
-                    <strong>Implement</strong>
-                    <span>Makes changes following your patterns. Delegates to available skills — frontend, DB, whatever you have installed.</span>
-                </li>
-                <li>
-                    <strong>The Forge</strong>
-                    <span>Build, type check, lint, test — run in parallel, all recorded. API contracts validated. Dependencies audited. Then AI models attack the code.</span>
-                </li>
-                <li>
-                    <strong>Safety Gate</strong>
-                    <span>Secrets scan. License check. Operational readiness. All pass or the commit is blocked.</span>
-                </li>
-                <li>
-                    <strong>Evidence &amp; Commit</strong>
-                    <span>Structured report from SQL. Auto-commit with rollback command. Done.</span>
-                </li>
+        <section>
+            <h2>The loop</h2>
+            <ol>
+                <li><strong>Boost &amp; Recall</strong> — rewrite the prompt into a precise spec; consult session history for prior work on the same files.</li>
+                <li><strong>Survey &amp; Pushback</strong> — search for existing patterns; estimate blast radius; push back on bad ideas before writing code.</li>
+                <li><strong>Assumption Register</strong> — log and verify every non-trivial assumption.</li>
+                <li><strong>Plan</strong> — define the change, the out-of-scope statement, and the success criteria.</li>
+                <li><strong>Baseline</strong> — capture build, tests, and diagnostics into the ledger.</li>
+                <li><strong>Implement</strong> — naive-first; delegate to installed skills where appropriate.</li>
+                <li><strong>The Forge</strong> — build, type-check, lint, and test in parallel; backend checks for API contracts and migrations; scope-discipline and dead-code gates; adversarial review by other models.</li>
+                <li><strong>Safety gate</strong> — secrets scan, license check, operational readiness.</li>
+                <li><strong>Evidence &amp; Commit</strong> — structured bundle generated from SQL; auto-commit with a one-line rollback command.</li>
             </ol>
         </section>
 
-        <!-- ── Comparison ────────────────────────────── -->
-        <section class="section">
-            <span class="section-label">What's Different</span>
-            <h2 class="editorial-heading">Beyond the basics.</h2>
-
-            <div class="comparison-grid">
-                <div class="comparison-card">
-                    <h3>Token Efficiency</h3>
-                    <p>Context budget management, output compression to ≤500 chars, tiered model selection. Cheap models for rote tasks, expensive ones only when it matters.</p>
-                </div>
-                <div class="comparison-card">
-                    <h3>Parallel Verification</h3>
-                    <p>Build, lint, and tests run concurrently instead of sequentially. Independent checks don't wait for each other.</p>
-                </div>
-                <div class="comparison-card">
-                    <h3>Diff-Scoped Reviews</h3>
-                    <p>Reviewers see only changed hunks with 3 lines of context, not the entire staged diff. Saves tokens and focuses attention.</p>
-                </div>
-                <div class="comparison-card">
-                    <h3>Configurable Profiles</h3>
-                    <p>Switch between fast, standard, and thorough mid-session. The verification depth adapts to what you need right now.</p>
-                </div>
-            </div>
+        <section>
+            <h2>Profiles</h2>
+            <p>
+                Kova has four execution profiles: <code>fast</code>, <code>standard</code>
+                (default), <code>thorough</code>, and <code>declarative</code>. Profiles can
+                be switched mid-session and adjust how aggressively adversarial review and
+                verification depth are applied.
+            </p>
         </section>
 
-        <!-- ── Install CTA ───────────────────────────── -->
-        <section class="cta-section" id="install">
-            <h2>One command.</h2>
-            <div class="install-block">
-                <div class="terminal-box" onclick="copyInstall(this)" title="Click to copy">
-                    <span class="prompt">$</span>
-                    <code>copilot plugin install element824/kova</code>
-                    <button class="copy-btn" aria-label="Copy to clipboard">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                        </svg>
-                    </button>
-                </div>
-                <p class="install-hint">Then run <code>copilot</code> and select the Kova agent.</p>
-            </div>
+        <section>
+            <h2>Repository</h2>
+            <p>
+                Source, agent prompt, and full README:
+                <a href="https://github.com/element824/kova">github.com/element824/kova</a>.
+            </p>
         </section>
 
+        <footer>
+            <p>
+                Built by <a href="https://github.com/element824">Kousik</a>.
+                Influenced by Andrej Karpathy's notes on coding-agent failure modes
+                (<a href="https://x.com/karpathy/status/2015883857489522876">tweet</a>).
+            </p>
+        </footer>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>Built by <a href="https://github.com/element824">Kousik</a> · <a href="https://github.com/element824/kova">GitHub</a> · Inspired by <a href="https://github.com/burkeholland/anvil">Anvil</a> by Burke Holland</p>
-        </div>
-    </footer>
-
-    <script>
-        function copyInstall(el) {
-            const code = el.querySelector('code').textContent;
-            navigator.clipboard.writeText(code).then(() => {
-                const btn = el.querySelector('.copy-btn');
-                btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-                setTimeout(() => {
-                    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
-                }, 2000);
-            });
-        }
-    </script>
 </body>
 </html>
